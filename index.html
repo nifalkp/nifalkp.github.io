@@ -521,13 +521,13 @@
   var PROJECTS=[
     {t:'E-Commerce Sales Analysis',s:'Python · Tableau',img:'',k:'$129.5K revenue · 7.46% conversion · 10,000 users',
      a:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/ecommerce-sales-analysis']},
-    {t:'Walmart Sales Analysis',s:'SQL · Python · Tableau',img:'projects/walmart-sales-analysis/thumb-s.jpg',k:'45 stores · +7.8% holiday sales lift',
+    {t:'Walmart Sales Analysis',s:'SQL · Python · Tableau',img:'projects/walmart_sales_analysis/thumb.png',k:'45 stores · +7.8% holiday sales lift',
      a:['Live dashboard','https://public.tableau.com/app/profile/muhammed.nifal.kp/viz/WalmartSalesAnalysis2010-2012/WalmartSalesAnalysis2010-2012'],
-     b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/walmart-sales-analysis']},
-    {t:'Sanju Samson — IPL Career',s:'SQL · Python · Ball-by-ball data',img:'projects/samson-performance-analysis/thumb-s.jpg',k:'5,181 runs · 139.69 strike rate · 27 fifties',
+     b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/walmart_sales_analysis']},
+    {t:'Sanju Samson — IPL Career',s:'SQL · Python · Ball-by-ball data',img:'projects/samson-performance-analysis/thumb.png',k:'5,181 runs · 139.69 strike rate · 27 fifties',
      a:['View report','https://github.com/nifalkp/nifalkp.github.io/blob/main/projects/samson-performance-analysis/sanju_insights1.pdf'],
      b:['View code','https://github.com/nifalkp/nifalkp.github.io/blob/main/projects/samson-performance-analysis/sanju%20ipl.ipynb']},
-    {t:'Employee Attrition Analysis',s:'SQL · Python · Power BI',img:'projects/employee-attrition-analysis/thumb-s.jpg',k:'16.12% attrition · 237 left · $2,046 income gap',
+    {t:'Employee Attrition Analysis',s:'SQL · Python · Power BI',img:'projects/employee-attrition-analysis/thumb.png',k:'16.12% attrition · 237 left · $2,046 income gap',
      a:['Power BI file','https://raw.githubusercontent.com/nifalkp/nifalkp.github.io/main/projects/employee-attrition-analysis/Attrition_insight.pbix'],
      b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/employee-attrition-analysis']},
     {t:'Customer Behavior Analysis',s:'Python · EDA · Power BI',img:'',k:'0 missing values · 100% Power BI ready',
@@ -554,7 +554,7 @@
   /* ---------------- build DOM ---------------- */
   var ptrack=$('#ptrack'), pcount=$('#pcount');
   ptrack.innerHTML=PROJECTS.map(function(p,i){
-    var face=p.img?'<img src="'+p.img+'" alt="'+p.t+'" decoding="async">':'<div class="big"><span>0'+(i+1)+'</span><strong>'+p.t+'</strong><span>'+p.s+'</span></div>';
+    var face=p.img?'<img src="'+p.img.replace('thumb.png','thumb-s.jpg')+'" data-full="'+p.img+'" onerror="if(this.dataset.full&&this.src.indexOf(\'thumb-s\')>-1){this.src=this.dataset.full}" alt="'+p.t+'" decoding="async">':'<div class="big"><span>0'+(i+1)+'</span><strong>'+p.t+'</strong><span>'+p.s+'</span></div>';
     var l='<a href="'+p.a[1]+'" target="_blank" rel="noopener">'+p.a[0]+'</a>'+(p.b?'<a href="'+p.b[1]+'" target="_blank" rel="noopener">'+p.b[0]+'</a>':'');
     return '<div class="pcard"><a class="pface" href="'+p.a[1]+'" target="_blank" rel="noopener">'+face+'</a><div class="pcap"><b>'+p.t+'</b><span>'+p.s+'</span><div class="kp">'+p.k+'</div><div class="lk">'+l+'</div></div></div>';
   }).join('');
