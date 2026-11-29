@@ -38,7 +38,8 @@
   .llabel{font:400 11px var(--m);letter-spacing:.22em;text-transform:uppercase;color:#777;text-align:center}
 
   /* ============ NAV / CURSOR ============ */
-  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,3vw,44px);mix-blend-mode:difference;color:#fff;pointer-events:none}
+  header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(18px,3vw,44px);color:#fff;pointer-events:none;transition:color .3s}
+  header.lt{color:#141414}
   header a{pointer-events:auto;display:inline-block}
   .logo{font:800 17px var(--d);letter-spacing:.06em}
   .logo i{font-style:normal;font-size:10px;vertical-align:super}
@@ -47,8 +48,8 @@
   .soc{display:flex;gap:16px;font:400 10.5px var(--m);letter-spacing:.14em;text-transform:uppercase}
   html.m nav{display:none}
   @media(max-width:480px){.soc{display:none}}
-  .prog{position:fixed;left:0;top:0;height:2px;width:0;background:#fff;z-index:150;mix-blend-mode:difference}
-  .cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:600;pointer-events:none;opacity:0}
+  .prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#C6F432;z-index:150;transform-origin:0 50%;transform:scaleX(0);will-change:transform}
+  .cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,.55);z-index:600;pointer-events:none;opacity:0;will-change:transform}
   html.m .cur{display:none}
   @media(hover:none){.cur{display:none}}
 
@@ -172,14 +173,14 @@
   .ptrack::-webkit-scrollbar{display:none}
   .ptrack.drag{scroll-snap-type:none;cursor:grabbing}
   html.m .ptrack{--cw:82vw;padding-bottom:230px}
-  .pcard{position:relative;flex:0 0 auto;width:var(--cw);aspect-ratio:16/9;scroll-snap-align:center;border-radius:6px;display:block}
-  .pface{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:#0b0b0b;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);color:#fff;display:block}
-  .pface img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);-webkit-user-drag:none;user-select:none}
-  .pcard:hover .pface img{transform:scale(1.06)}
+  .pcard{position:relative;flex:0 0 auto;width:var(--cw);aspect-ratio:16/9;scroll-snap-align:center;border-radius:6px;display:block;will-change:transform;backface-visibility:hidden}
+  .pface{position:absolute;inset:0;border-radius:6px;overflow:hidden;background:#0b0b0b;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);color:#fff;display:block;transform:translateZ(0)}
+  .pface img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+  
   .pface .big{position:absolute;inset:0;padding:6%;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 80% 10%,#2a2a2a,#050505 70%)}
   .pface .big strong{font:900 clamp(26px,4vw,64px)/.9 var(--d);letter-spacing:-.045em;text-transform:uppercase}
   .pface .big span{font:400 11px var(--m);letter-spacing:.14em;text-transform:uppercase;color:#aaa}
-  .pcap{position:absolute;left:0;right:0;top:calc(100% + 22px);text-align:center}
+  .pcap{will-change:opacity;position:absolute;left:0;right:0;top:calc(100% + 22px);text-align:center}
   .pcap b{display:block;font-size:14px;font-weight:600;color:#222}
   .pcap span{display:block;margin-top:4px;font-size:12px;color:#8a8a86}
   .pcap .kp{margin-top:8px;font:400 11px var(--m);letter-spacing:.06em;color:#555}
@@ -280,6 +281,26 @@
 
   html.ga .rv{opacity:0;transform:translateY(40px)}
   @media(prefers-reduced-motion:reduce){.hint::after,.beam{animation:none}}
+
+  /* ===== founder: red & black only ===== */
+  #founder{--r:#E5161D;--rd:#8E0F14;--rl:#FF4047;background:#070000;color:var(--r)}
+  #founder .fbar{background:linear-gradient(#070000 40%,rgba(7,0,0,0))}
+  #founder .fbar button{color:var(--r)} #founder .fbar button:hover{border-color:var(--r)}
+  #founder .fbar span,#founder .fmeta{color:var(--rd)}
+  #founder .fmeta b,#founder .fk,#founder .fcard small,#founder .fmq b{color:var(--rl)}
+  #founder .ftitle{color:var(--r)} #founder .fline.o{-webkit-text-stroke:2px var(--r)}
+  #founder .fmq{border-color:#2a0507} #founder .fmq span{-webkit-text-stroke:1.2px var(--rd)}
+  #founder .flead{color:var(--r)} #founder .flead em{-webkit-text-stroke:1.5px var(--rl)}
+  #founder .fcard{background:#0e0203;border-color:#2e0709} #founder .fcard:hover{border-color:var(--r)}
+  #founder .fcard h3,#founder .ffounder h2,#founder .fcta h2{color:var(--r)}
+  #founder .fcard p,#founder .ffounder p{color:#B3262B}
+  #founder .fcta{border-color:#2a0507}
+  #founder .pills a{border-color:var(--r);color:var(--r);background:transparent}
+  #founder .pills a:hover{background:var(--r);color:#070000}
+  #founder .pills a.solid{background:var(--r);color:#070000}
+  #founder .pills a.solid:hover{background:transparent;color:var(--r)}
+  html:has(#founder.open) .cur{background:#E5161D;border-color:#070000}
+  #founder ::selection{background:var(--r);color:#070000}
 </style>
 </head>
 <body class="lock">
@@ -349,7 +370,7 @@
 
       <div class="epanel">
         <div class="elabel">Origin &amp; foundations</div>
-        <div class="eintro"><h2>Where<br>I've been</h2><p>The roles and learning that shaped how I work with data.</p></div>
+        <div class="eintro"><h2>Where<br>I've been</h2><p>The work and learning that shaped how I work with data.</p></div>
         <div class="ghost" data-g>Journey</div>
       </div>
 
@@ -362,18 +383,6 @@
           <h3>Business<br>Analyst</h3>
           <p>Building sales reports and dashboards in Python and Power BI for Costa Retailes management — sales performance, top and underperforming products, and stock levels, in a format management can act on.</p>
           <div class="cols"><div><small>Client</small><b>Costa Retailes · Freelance</b></div><div><small>Stack</small><b>Python · Power BI</b></div></div>
-        </div>
-      </div>
-
-<div class="epanel">
-        <div class="elabel">Current role</div>
-        <div class="ghost" data-g>Retail</div>
-        <div class="gyear">Now</div>
-        <div class="ebody">
-          <div class="meta"><span>Present</span><span>Clothing retail</span></div>
-          <h3>Store<br>Manager</h3>
-          <p>Managing a clothing retail store — sales, inventory and a team — which keeps my analysis tied to real customers and real numbers.</p>
-          <div class="cols"><div><small>Focus</small><b>Sales &amp; inventory</b></div><div><small>Strength</small><b>Team leadership &amp; customer insight</b></div></div>
         </div>
       </div>
 
@@ -464,7 +473,7 @@
     <div class="fk fr">( The brand )</div>
     <p class="flead fr">Sixth Sense is a clothing brand built on one idea: the best choices are the ones you <em>feel</em> before you can explain them.</p>
     <div class="fgrid">
-      <div class="fcard fr"><small>01</small><h3>Theme</h3><p>Minimal, monochrome and quietly confident. Clean silhouettes, honest fabrics, and nothing that shouts for attention.</p></div>
+      <div class="fcard fr"><small>01</small><h3>Theme</h3><p>Red and black, bold and quietly confident. Clean silhouettes, honest fabrics, and nothing that shouts for attention.</p></div>
       <div class="fcard fr"><small>02</small><h3>Identity</h3><p>The name says it — instinct, awareness, knowing what feels right. A brand for people who trust their own taste.</p></div>
       <div class="fcard fr"><small>03</small><h3>Vision</h3><p>To become a clothing label people trust by instinct, where every piece feels right the moment it is worn.</p></div>
       <div class="fcard fr"><small>04</small><h3>Mission</h3><p>To make well-made, comfortable everyday clothing, and to run the brand on real insight — sales, stock and customer behaviour — instead of guesswork.</p></div>
@@ -476,8 +485,8 @@
     <div class="ffounder">
       <h2 class="fr">Muhammed<br>Nifal KP</h2>
       <div class="fr">
-        <p>Data analyst, retail store manager, and now a first-time founder. Sixth Sense is my first startup.</p>
-        <p>Time on the retail floor shows what customers actually want; data analytics shows how to prove it. Sixth Sense is where the two meet.</p>
+        <p>Data analyst, and now a first-time founder. Sixth Sense is my first startup.</p>
+        <p>Data analytics shows what customers actually do and want. Sixth Sense is where I turn that thinking into a brand.</p>
       </div>
     </div>
   </section>
@@ -512,13 +521,13 @@
   var PROJECTS=[
     {t:'E-Commerce Sales Analysis',s:'Python · Tableau',img:'',k:'$129.5K revenue · 7.46% conversion · 10,000 users',
      a:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/ecommerce-sales-analysis']},
-    {t:'Walmart Sales Analysis',s:'SQL · Python · Tableau',img:'projects/walmart_sales_analysis/thumb.png',k:'45 stores · +7.8% holiday sales lift',
+    {t:'Walmart Sales Analysis',s:'SQL · Python · Tableau',img:'projects/walmart-sales-analysis/thumb-s.jpg',k:'45 stores · +7.8% holiday sales lift',
      a:['Live dashboard','https://public.tableau.com/app/profile/muhammed.nifal.kp/viz/WalmartSalesAnalysis2010-2012/WalmartSalesAnalysis2010-2012'],
-     b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/walmart_sales_analysis']},
-    {t:'Sanju Samson — IPL Career',s:'SQL · Python · Ball-by-ball data',img:'projects/samson-performance-analysis/thumb.png',k:'5,181 runs · 139.69 strike rate · 27 fifties',
+     b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/walmart-sales-analysis']},
+    {t:'Sanju Samson — IPL Career',s:'SQL · Python · Ball-by-ball data',img:'projects/samson-performance-analysis/thumb-s.jpg',k:'5,181 runs · 139.69 strike rate · 27 fifties',
      a:['View report','https://github.com/nifalkp/nifalkp.github.io/blob/main/projects/samson-performance-analysis/sanju_insights1.pdf'],
      b:['View code','https://github.com/nifalkp/nifalkp.github.io/blob/main/projects/samson-performance-analysis/sanju%20ipl.ipynb']},
-    {t:'Employee Attrition Analysis',s:'SQL · Python · Power BI',img:'projects/employee-attrition-analysis/thumb.png',k:'16.12% attrition · 237 left · $2,046 income gap',
+    {t:'Employee Attrition Analysis',s:'SQL · Python · Power BI',img:'projects/employee-attrition-analysis/thumb-s.jpg',k:'16.12% attrition · 237 left · $2,046 income gap',
      a:['Power BI file','https://raw.githubusercontent.com/nifalkp/nifalkp.github.io/main/projects/employee-attrition-analysis/Attrition_insight.pbix'],
      b:['View code','https://github.com/nifalkp/nifalkp.github.io/tree/main/projects/employee-attrition-analysis']},
     {t:'Customer Behavior Analysis',s:'Python · EDA · Power BI',img:'',k:'0 missing values · 100% Power BI ready',
@@ -545,7 +554,7 @@
   /* ---------------- build DOM ---------------- */
   var ptrack=$('#ptrack'), pcount=$('#pcount');
   ptrack.innerHTML=PROJECTS.map(function(p,i){
-    var face=p.img?'<img src="'+p.img+'" alt="'+p.t+'">':'<div class="big"><span>0'+(i+1)+'</span><strong>'+p.t+'</strong><span>'+p.s+'</span></div>';
+    var face=p.img?'<img src="'+p.img+'" alt="'+p.t+'" decoding="async">':'<div class="big"><span>0'+(i+1)+'</span><strong>'+p.t+'</strong><span>'+p.s+'</span></div>';
     var l='<a href="'+p.a[1]+'" target="_blank" rel="noopener">'+p.a[0]+'</a>'+(p.b?'<a href="'+p.b[1]+'" target="_blank" rel="noopener">'+p.b[0]+'</a>':'');
     return '<div class="pcard"><a class="pface" href="'+p.a[1]+'" target="_blank" rel="noopener">'+face+'</a><div class="pcap"><b>'+p.t+'</b><span>'+p.s+'</span><div class="kp">'+p.k+'</div><div class="lk">'+l+'</div></div></div>';
   }).join('');
@@ -661,15 +670,36 @@
   var lastW=innerWidth;
   addEventListener('resize',function(){
     if((lastW<900)!==(innerWidth<900)){ location.reload(); return; }
-    lastW=innerWidth; layout(); animProj(); ScrollTrigger.refresh();
+    lastW=innerWidth; layout(); measureProj(); ScrollTrigger.refresh();
   });
 
-  /* ---------------- progress bar, glitch velocity ---------------- */
-  var bar=$('#prog'), gval=0;
+  /* ---------------- progress bar, header theme, glitch (no layout reads per frame) ---------------- */
+  var bar=$('#prog'), gval=0, gLast=999, docH=1, lastY=-1, header=$('header'), zones=[];
+  var gEls=$$('.eintro h2,.ebody h3,.plabel,.rtitle');
+  function measure(){
+    var y=scrollY; docH=Math.max(root.scrollHeight-innerHeight,1);
+    function top(e){return e.getBoundingClientRect().top+y}
+    var heroEnd=top(heroEl)+(heroEl.offsetHeight-innerHeight)*.72+20;
+    zones=[{a:-1,lt:true},{a:heroEnd,lt:false}];
+    [['#about',0],['#experience',0],['#skills',1],['#numbers',0],['#projects',1],['#credentials',1],['#contact',0]].forEach(function(m){
+      zones.push({a:Math.max(top($(m[0])),heroEnd),lt:!!m[1]});
+    });
+    lastY=-1;
+  }
   gsap.ticker.add(function(){
-    var h=root.scrollHeight-innerHeight; bar.style.width=(scrollY/Math.max(h,1)*100)+'%';
-    if(!M){ var tgt=clamp((lenis.velocity||0)*.8,-14,14); gval+=(tgt-gval)*.12; root.style.setProperty('--g',gval.toFixed(2)); }
+    var y=scrollY;
+    if(y!==lastY){
+      lastY=y; bar.style.transform='scaleX('+(y/docH).toFixed(4)+')';
+      var yy=y+40, lt=false; for(var k=0;k<zones.length;k++){ if(yy>=zones[k].a) lt=zones[k].lt; }
+      header.classList.toggle('lt',lt);
+    }
+    if(!M){
+      var tgt=clamp((lenis.velocity||0)*.8,-14,14); gval+=(tgt-gval)*.12;
+      var gv=Math.abs(gval)<.1?0:Math.round(gval*2)/2;
+      if(gv!==gLast){ gLast=gv; for(var i=0;i<gEls.length;i++) gEls[i].style.setProperty('--g',gv); }
+    }
   });
+  ScrollTrigger.addEventListener('refresh',measure);
 
   /* ---------------- hero: scroll-out, mouse parallax ---------------- */
   gsap.set('#portrait',{xPercent:-50});
@@ -690,19 +720,21 @@
     });
   }
 
-  /* ---------------- marquee (speed follows scroll) ---------------- */
+  /* ---------------- marquee (speed follows scroll; runs only while About is on screen) ---------------- */
   if(!M){
-    var rows=[{el:$('#mq1'),x:0,dir:-1},{el:$('#mq2'),x:0,dir:1}];
+    var rows=[{el:$('#mq1'),x:0,dir:-1},{el:$('#mq2'),x:0,dir:1}], mqOn=true, mqHalf=0;
+    var mqMeasure=function(){ mqHalf=rows[0].el.scrollWidth/2; if(mqHalf&&!rows[1].x) rows[1].x=-mqHalf; };
+    mqMeasure(); addEventListener('load',mqMeasure);
+    if(window.IntersectionObserver) new IntersectionObserver(function(es){mqOn=es[0].isIntersecting},{threshold:0}).observe(aboutEl);
     gsap.ticker.add(function(){
+      if(!mqOn||!mqHalf) return;
       var v=lenis.velocity||0, boost=Math.min(Math.abs(v)*.5,14), sd=v<0?-1:1;
       rows.forEach(function(r){
-        var half=r.el.scrollWidth/2;
-        r.x+=r.dir*(.8+boost)*sd*(r.dir===-1?1:1);
-        if(r.x<=-half) r.x+=half; if(r.x>=0 && r.dir===1) r.x-=half; if(r.x>0&&r.dir===-1) r.x-=half;
-        r.el.style.transform='translate3d('+r.x+'px,0,0)';
+        r.x+=r.dir*(.8+boost)*sd;
+        if(r.x<=-mqHalf) r.x+=mqHalf; if(r.x>0) r.x-=mqHalf;
+        r.el.style.transform='translate3d('+r.x.toFixed(1)+'px,0,0)';
       });
     });
-    rows[1].x=-rows[1].el.scrollWidth/2;
   }
 
   /* ---------------- statement: words light up, counters roll ---------------- */
@@ -748,19 +780,25 @@
   }
   var lastP=-1, pprev=$('#pprev'), pnext=$('#pnext');
   $$('a,img',ptrack).forEach(function(e){e.setAttribute('draggable','false')});
-  function pitch(){return pcards[0].offsetWidth+(parseFloat(getComputedStyle(ptrack).columnGap)||0)}
+  var pcaps=pcards.map(function(c){return c.lastChild}), pc=[], pt=1, pcw=0, capOp=[], capOn=[], pTick=false;
+  function measureProj(){
+    var w=pcards[0].offsetWidth; pt=w+(parseFloat(getComputedStyle(ptrack).columnGap)||0); pcw=ptrack.clientWidth;
+    pc=pcards.map(function(c){return c.offsetLeft+w/2});
+    animProj();
+  }
   function animProj(){
-    var w=pcards[0].offsetWidth, pt=pitch(), n=PROJECTS.length, center=ptrack.scrollLeft+ptrack.clientWidth/2;
-    pcards.forEach(function(c,i){
-      var d=(c.offsetLeft+w/2-center)/pt, ad=Math.abs(d);
-      c.style.transform=M?'':'translateZ('+(-ad*170)+'px) rotateY('+clamp(-d*34,-62,62)+'deg)';
-      var cap=c.lastChild; cap.style.opacity=clamp(1-ad*1.5); cap.style.pointerEvents=ad<.5?'auto':'none';
-    });
-    var idx=clamp(Math.round((center-(pcards[0].offsetLeft+w/2))/pt),0,n-1);
+    var n=PROJECTS.length, center=ptrack.scrollLeft+pcw/2;
+    for(var i=0;i<n;i++){
+      var d=(pc[i]-center)/pt, ad=d<0?-d:d;
+      if(!M) pcards[i].style.transform='translate3d(0,0,'+(-ad*170).toFixed(1)+'px) rotateY('+clamp(-d*34,-62,62).toFixed(2)+'deg)';
+      var op=Math.round(clamp(1-ad*1.5)*50)/50; if(op!==capOp[i]){capOp[i]=op; pcaps[i].style.opacity=op;}
+      var on=ad<.5; if(on!==capOn[i]){capOn[i]=on; pcaps[i].style.pointerEvents=on?'auto':'none';}
+    }
+    var idx=clamp(Math.round((center-pc[0])/pt),0,n-1);
     if(idx!==lastP){lastP=idx; pcount.textContent='0'+(idx+1)+' / 0'+n;}
   }
   function goTo(i){ i=clamp(i,0,PROJECTS.length-1); var c=pcards[i]; ptrack.scrollTo({left:c.offsetLeft+c.offsetWidth/2-ptrack.clientWidth/2,behavior:'smooth'}); }
-  ptrack.addEventListener('scroll',animProj,{passive:true});
+  ptrack.addEventListener('scroll',function(){ if(!pTick){pTick=true; requestAnimationFrame(function(){pTick=false; animProj();});} },{passive:true});
   pprev.addEventListener('click',function(){goTo(lastP-1)});
   pnext.addEventListener('click',function(){goTo(lastP+1)});
   // mouse drag-to-swipe (touch uses native swipe)
@@ -769,7 +807,7 @@
   addEventListener('pointermove',function(e){ if(!down)return; var dx=e.clientX-sx; moved=Math.max(moved,Math.abs(dx)); ptrack.scrollLeft=sl-dx; });
   addEventListener('pointerup',function(){ if(!down)return; down=false; ptrack.classList.remove('drag'); goTo(lastP); });
   ptrack.addEventListener('click',function(e){ if(moved>6){e.preventDefault();e.stopPropagation();moved=0;} },true);
-  animProj();
+  measureProj(); $$('img',ptrack).forEach(function(im){ if(!im.complete) im.addEventListener('load',measureProj); });
   var lastR=-1, tilt=$('#tilt');
   function animRing(p){
     var n=CERTS.length, f=p*(n-1), s=lerp(.55,1,ease(clamp(p*9)));
@@ -806,7 +844,7 @@
     });
   }
 
-  addEventListener('load',function(){ layout(); ScrollTrigger.refresh(); });
+  addEventListener('load',function(){ layout(); measureProj(); ScrollTrigger.refresh(); });
 })();
 </script>
 <script>
